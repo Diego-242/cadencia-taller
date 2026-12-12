@@ -1,52 +1,166 @@
 <!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Demo de un taller de bicicletas con catálogo y agenda interactiva.">
-<title>Cadencia · Taller de bicicletas</title>
-<link rel="stylesheet" href="estilos.css"><script type="module" src="app.mjs"></script>
-</head><body>
-<header class="shell top">
-  <a class="brand" href="#inicio">CADENCIA<span> Taller de bicicletas</span></a>
-  <nav aria-label="Navegación"><a href="#servicios">Servicios</a><a href="#agenda">Agenda</a></nav>
-</header>
-<main id="inicio">
-  <section class="hero shell">
-    <div class="hero-copy">
-      <p class="note">Demo de un taller ficticio</p>
-      <h1>Tu bici, lista para rodar.</h1>
-      <p>Elige el mantenimiento que necesita tu bicicleta y encuentra un turno con tiempo suficiente para el trabajo.</p>
-      <a class="cta" href="#agenda">Consultar horarios</a>
-    </div>
-    <img class="hero-image" src="taller.jpg" alt="Bicicleta verde montada en un soporte de reparación dentro de un taller">
-  </section>
-  <section class="shell section" id="servicios">
-    <h2>Servicios de taller</h2>
-    <div class="services">
-      <article><h3>Ajuste esencial</h3><p>Calibración de cambios, ajuste de frenos y revisión de presión.</p><strong>USD 18</strong><small>30 min</small><a href="#agenda" data-service="ajuste">Elegir ajuste esencial</a></article>
-      <article><h3>Puesta a punto</h3><p>Limpieza básica, lubricación de transmisión y revisión de aprietes.</p><strong>USD 32</strong><small>60 min</small><a href="#agenda" data-service="puesta">Elegir puesta a punto</a></article>
-      <article><h3>Mantenimiento completo</h3><p>Revisión de ruedas, dirección, frenos y transmisión con limpieza.</p><strong>USD 48</strong><small>90 min</small><a href="#agenda" data-service="completo">Elegir mantenimiento completo</a></article>
-    </div>
-  </section>
-  <section class="agenda" id="agenda"><div class="shell agenda-layout">
-    <div class="agenda-intro">
-      <h2>Reserva un turno de prueba</h2>
-      <p>De lunes a sábado, de 09:00 a 13:00 y de 14:00 a 18:00 en la hora de tu navegador.</p>
-      <p>Usa un alias. La reserva se guarda en este navegador y puedes cancelarla aquí.</p>
-      <h3>Tus reservas</h3><div id="reservas"></div>
-    </div>
-    <form id="reserva">
-      <label for="servicio">Servicio</label>
-      <select id="servicio" name="servicio"><option value="ajuste">Ajuste esencial</option><option value="puesta">Puesta a punto</option><option value="completo">Mantenimiento completo</option></select>
-      <div class="pair">
-        <div><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date" required></div>
-        <div><label for="hora">Hora disponible</label><select id="hora" name="hora" required></select></div>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gestiona turnos, reparaciones y entregas de un taller de bicicletas desde un solo puesto.">
+  <meta name="theme-color" content="#0a0c19">
+  <title>Cadencia Taller · Gestión de reparaciones</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#estacion">Ir al taller</a>
+  <header class="top shell">
+    <a class="brand" href="#inicio" aria-label="Cadencia Taller, inicio"><mark class="brand-symbol" aria-hidden="true"></mark><span>cadencia<span class="brand-suffix">taller</span></span></a>
+    <nav aria-label="Navegación principal"><a href="#estacion" data-panel-link="operacion">Operación</a><a href="#estacion" data-panel-link="agenda">Agenda</a><a href="https://diego-santacruz-portafolio.ruralgull3.chatgpt.site/#proyectos">Portafolio</a></nav>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="hero-frame">
+        <img src="taller.jpg" alt="Bicicleta montada en un soporte de reparación" fetchpriority="high">
       </div>
-      <label for="alias">Alias</label><input id="alias" name="alias" placeholder="Ej. Ciclista 01" maxlength="50" required>
-      <p id="estimate" class="estimate"></p>
-      <button type="submit">Guardar reserva de prueba</button>
-      <p id="status" role="status"></p>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Gestión de talleres de bicicletas</p>
+          <h1 id="titulo">Del primer turno<br> a la <em>entrega.</em></h1>
+          <p>Agenda servicios, recibe bicicletas y sigue cada reparación hasta que vuelva a rodar.</p>
+          <div class="hero-actions"><a class="button primary" href="#estacion" data-panel-link="operacion">Abrir el taller</a><a class="button soft" href="#como-funciona">Conocer el flujo</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="shell overview" id="como-funciona" aria-label="Flujo de trabajo">
+      <article><div><h2>Agenda</h2><p>Turnos según duración y horario del taller.</p></div></article>
+      <article><div><h2>Recepción</h2><p>Ficha de bicicleta, revisión y abono.</p></div></article>
+      <article><div><h2>Entrega</h2><p>Seguimiento, saldo y orden impresa.</p></div></article>
+    </section>
+    <section class="shell station" id="estacion" aria-labelledby="workspace-title">
+      <div class="work-heading">
+        <div><p class="eyebrow">Puesto de trabajo</p><h2 id="workspace-title">Operación del taller</h2><p id="workspace-name">Cadencia Taller</p></div>
+        <div class="work-actions"><button type="button" class="button soft" id="ejemplo">Cargar ejemplo</button><button type="button" class="button primary" id="nueva-orden">Nueva orden</button></div>
+      </div>
+      <div class="work-surface">
+        <div class="work-nav" role="tablist" aria-label="Áreas del taller">
+          <button type="button" role="tab" id="tab-operacion" aria-controls="panel-operacion" aria-selected="true" data-panel="operacion">Órdenes</button>
+          <button type="button" role="tab" id="tab-agenda" aria-controls="panel-agenda" aria-selected="false" data-panel="agenda" tabindex="-1">Agenda</button>
+          <button type="button" role="tab" id="tab-catalogo" aria-controls="panel-catalogo" aria-selected="false" data-panel="catalogo" tabindex="-1">Servicios</button>
+          <button type="button" role="tab" id="tab-ajustes" aria-controls="panel-ajustes" aria-selected="false" data-panel="ajustes" tabindex="-1">Ajustes</button>
+        </div>
+        <p class="notice" id="estado-general" role="status"></p>
+        <section role="tabpanel" id="panel-operacion" aria-labelledby="tab-operacion">
+          <div class="metrics" id="metricas"></div>
+          <div class="list-header">
+            <div><h3>Órdenes del taller</h3><p id="resultados"></p></div>
+            <div class="filters">
+              <label for="buscar"><span>Buscar</span><input id="buscar" type="search" placeholder="Folio, nombre o bicicleta"></label>
+              <label for="filtrar"><span>Estado</span><select id="filtrar"><option value="">Todos los estados</option></select></label>
+            </div>
+          </div>
+          <div id="ordenes" class="order-list"></div>
+        </section>
+        <section role="tabpanel" id="panel-agenda" aria-labelledby="tab-agenda" hidden>
+          <div class="list-header">
+            <div><h3>Agenda del taller</h3><p id="horario-visible"></p></div>
+            <div class="filters">
+              <label for="agenda-fecha"><span>Fecha</span><input id="agenda-fecha" type="date" required></label>
+              <label for="agenda-servicio"><span>Servicio</span><select id="agenda-servicio"></select></label>
+            </div>
+          </div>
+          <div class="calendar-columns">
+            <section class="calendar-card"><h4>Turnos agendados</h4><div id="turnos-del-dia"></div></section>
+            <section class="calendar-card"><h4>Horarios disponibles</h4><div class="slots" id="horarios"></div></section>
+          </div>
+        </section>
+        <section role="tabpanel" id="panel-catalogo" aria-labelledby="tab-catalogo" hidden>
+          <div class="list-header"><div><h3>Servicios y tarifas</h3><p>Las órdenes conservan el precio con el que se registraron.</p></div><button type="button" class="button soft" id="nuevo-servicio">Añadir servicio</button></div>
+          <div class="service-grid" id="servicios"></div>
+        </section>
+        <section role="tabpanel" id="panel-ajustes" aria-labelledby="tab-ajustes" hidden>
+          <div class="settings-grid">
+            <form id="ajustes" class="settings-card">
+              <h3>Datos y horario del taller</h3>
+              <label for="taller-nombre">Nombre comercial</label><input id="taller-nombre" name="nombre" maxlength="70" required>
+              <label for="taller-contacto">Contacto para la orden impresa</label><input id="taller-contacto" name="contacto" maxlength="90" placeholder="Teléfono o correo del negocio">
+              <fieldset class="days"><legend>Días de apertura</legend><div id="dias"></div></fieldset>
+              <div class="pair"><label for="apertura">Abre<input type="time" id="apertura" name="apertura" required></label><label for="cierre">Cierra<input type="time" id="cierre" name="cierre" required></label></div>
+              <div class="pair"><label for="pausa-desde">Pausa desde<input type="time" id="pausa-desde" name="pausaDesde"></label><label for="pausa-hasta">Pausa hasta<input type="time" id="pausa-hasta" name="pausaHasta"></label></div>
+              <p class="small">Deja ambos campos de pausa vacíos para una jornada continua.</p>
+              <button type="submit" class="button primary">Guardar ajustes</button>
+            </form>
+            <section class="settings-card">
+              <h3>Respaldo del taller</h3>
+              <p>Las órdenes, tarifas y horarios se guardan en este navegador. Descarga un respaldo antes de cambiar de equipo o limpiar los datos del sitio.</p>
+              <div class="stack"><button type="button" class="button soft" id="exportar">Descargar respaldo JSON</button><button type="button" class="button soft" id="importar">Restaurar respaldo</button><input type="file" id="archivo-respaldo" accept="application/json,.json" hidden><button type="button" class="button text caution" id="quitar-ejemplo" hidden>Quitar órdenes de ejemplo</button></div>
+            </section>
+          </div>
+        </section>
+      </div>
+      <p class="local-note">Cadencia funciona como puesto de trabajo local. Los datos permanecen en este navegador.</p>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Cadencia Taller</span><a href="https://diego-santacruz-portafolio.ruralgull3.chatgpt.site/#proyectos">Volver a proyectos</a></footer>
+
+  <dialog id="dialog-orden" aria-labelledby="titulo-orden">
+    <div class="dialog-head"><h2 id="titulo-orden">Nueva orden</h2><button type="button" class="icon-close" data-cerrar aria-label="Cerrar nueva orden">×</button></div>
+    <form id="orden-form">
+      <label for="modo-orden">Entrada</label><select name="modo" id="modo-orden"><option value="directa">Recepción directa</option><option value="turno">Reservar un turno</option></select>
+      <label for="orden-servicio">Servicio</label><select name="servicio" id="orden-servicio" required></select>
+      <div class="pair" id="campos-turno" hidden>
+        <label for="orden-fecha">Fecha<input type="date" name="fecha" id="orden-fecha"></label>
+        <label for="orden-hora">Hora disponible<select name="hora" id="orden-hora"></select></label>
+      </div>
+      <div class="pair"><label for="orden-cliente">Cliente<input name="cliente" id="orden-cliente" required maxlength="70" autocomplete="off"></label><label for="orden-contacto">Contacto del cliente<input name="contacto" id="orden-contacto" maxlength="80" autocomplete="off"></label></div>
+      <label for="orden-bicicleta">Bicicleta<input name="bicicleta" id="orden-bicicleta" maxlength="90" placeholder="Ej. Trek Marlin 5 negra"></label>
+      <label for="orden-notas">Notas de recepción<textarea name="notas" id="orden-notas" rows="3" maxlength="1800" placeholder="Trabajo solicitado, estado o accesorios"></textarea></label>
+      <div class="pair"><label for="orden-total">Total (USD)<input type="number" name="total" id="orden-total" min="0" max="99999" step=".01" required></label><label for="orden-abono">Abono (USD)<input type="number" name="abono" id="orden-abono" min="0" max="99999" step=".01" value="0" required></label></div>
+      <p class="notice" id="estado-orden" role="status"></p>
+      <button type="submit" class="button primary">Guardar orden</button>
     </form>
-  </div></section>
-</main>
-<footer class="shell"><a href="https://diego-santacruz-portafolio.ruralgull3.chatgpt.site/#proyectos">Volver al portafolio</a><span>Cadencia · Demo de negocio ficticio</span></footer>
-</body></html>
+  </dialog>
+
+  <dialog id="dialog-ficha" aria-labelledby="titulo-ficha">
+    <div class="dialog-head"><div><p class="eyebrow" id="ficha-fecha"></p><h2 id="titulo-ficha">Orden</h2></div><button type="button" class="icon-close" data-cerrar aria-label="Cerrar ficha">×</button></div>
+    <div class="ficha-meta"><span id="ficha-servicio"></span><span id="ficha-estado"></span></div>
+    <div class="ficha-actions" id="acciones-ficha"></div>
+    <p class="notice" id="estado-ficha" role="status"></p>
+    <form id="ficha-form">
+      <fieldset id="ficha-campos">
+        <div class="pair"><label for="ficha-cliente">Cliente<input name="cliente" id="ficha-cliente" maxlength="70" required></label><label for="ficha-contacto">Contacto<input name="contacto" id="ficha-contacto" maxlength="80"></label></div>
+        <label for="ficha-bicicleta">Bicicleta<input name="bicicleta" id="ficha-bicicleta" maxlength="90"></label>
+        <label for="ficha-notas">Observaciones<textarea name="notas" id="ficha-notas" rows="3" maxlength="1800"></textarea></label>
+        <div class="pair"><label for="ficha-total">Total (USD)<input type="number" name="total" id="ficha-total" min="0" max="99999" step=".01" required></label><label for="ficha-abono">Importe recibido (USD)<input type="number" name="abono" id="ficha-abono" min="0" max="99999" step=".01" required></label></div>
+        <button type="submit" class="button soft">Guardar ficha</button>
+      </fieldset>
+    </form>
+    <details id="seccion-reprogramar">
+      <summary>Reprogramar turno</summary>
+      <form id="reprogramar">
+        <div class="pair"><label for="reprogramar-fecha">Fecha<input type="date" name="fecha" id="reprogramar-fecha" required></label><label for="reprogramar-hora">Hora<select name="hora" id="reprogramar-hora" required></select></label></div>
+        <button type="submit" class="button soft">Confirmar nuevo horario</button>
+      </form>
+    </details>
+  </dialog>
+
+  <dialog id="dialog-servicio" aria-labelledby="titulo-servicio">
+    <div class="dialog-head"><h2 id="titulo-servicio">Servicio</h2><button type="button" class="icon-close" data-cerrar aria-label="Cerrar servicio">×</button></div>
+    <form id="servicio-form">
+      <label for="servicio-nombre">Nombre del servicio</label><input name="nombre" id="servicio-nombre" maxlength="60" required>
+      <label for="servicio-descripcion">Descripción</label><textarea name="descripcion" id="servicio-descripcion" rows="3" maxlength="240"></textarea>
+      <div class="pair"><label for="servicio-duracion">Duración (min)<input type="number" name="minutos" id="servicio-duracion" min="15" max="240" step="15" value="30" required></label><label for="servicio-precio">Tarifa (USD)<input type="number" name="precio" id="servicio-precio" min="0" max="99999" step=".01" required></label></div>
+      <label class="check"><input type="checkbox" name="activo" checked> Disponible para nuevas órdenes</label>
+      <p class="notice" id="estado-servicio" role="status"></p>
+      <button type="submit" class="button primary">Guardar servicio</button>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-restaurar" aria-labelledby="titulo-restaurar">
+    <div class="dialog-head"><h2 id="titulo-restaurar">Restaurar respaldo</h2><button type="button" class="icon-close" data-cerrar aria-label="Cerrar restauración">×</button></div>
+    <p id="resumen-respaldo"></p>
+    <p>Se reemplazarán los datos de este navegador. Si quieres conservarlos, descarga un respaldo antes de continuar.</p>
+    <div class="ficha-actions"><button type="button" class="button soft" data-cerrar>Volver</button><button type="button" class="button primary" id="confirmar-restaurar">Reemplazar datos</button></div>
+  </dialog>
+
+  <article id="copia-impresa" class="print-only" aria-hidden="true"></article>
+</body>
+</html>

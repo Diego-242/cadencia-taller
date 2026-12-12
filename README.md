@@ -1,12 +1,19 @@
 # Cadencia Taller
 
-Sitio de demostración para un taller de bicicletas ficticio. El cliente elige un servicio y ve únicamente los turnos que admiten su duración.
+Puesto de trabajo para un taller de bicicletas. Gestiona los turnos, la recepción y la entrega desde una misma ficha.
 
 [Probar la demo](https://diego-santacruz-portafolio.ruralgull3.chatgpt.site/demos/cadencia-taller/)
 
-- Catálogo con duración y precios de ejemplo.
-- Disponibilidad de lunes a sábado, con pausa de mediodía y sin cruces entre turnos de prueba.
-- Confirmación y cancelación. Las reservas se guardan en el navegador, y las pestañas del mismo origen se coordinan cuando admiten Web Locks.
+## Flujo de trabajo
+
+1. En **Ajustes**, registra el nombre y contacto del taller y configura sus días de apertura, jornada y pausa. En **Servicios**, gestiona el catálogo, precios y duración de cada trabajo.
+2. Crea una orden en **Agenda** para una visita futura o usa **Nueva orden** cuando la bicicleta ya esté en el taller. Registra el cliente, la bicicleta, el trabajo, el total y el abono. La agenda evita cruces según el horario y la duración del servicio.
+3. Desde la ficha de la orden, reprograma la reserva o registra la recepción, reparación y entrega. La ficha conserva su folio y muestra el saldo. Usa **Imprimir orden** para compartir el documento impreso o guardarlo como PDF.
+4. Busca órdenes por folio, cliente o bicicleta y filtra por etapa. Para practicar, usa **Cargar ejemplo**. Puedes retirar las órdenes ficticias desde **Ajustes**.
+
+## Datos y copias
+
+El flujo está pensado para un puesto, en un equipo y perfil de navegador. Las pestañas de ese origen se coordinan cuando admiten Web Locks. Desde **Ajustes**, descarga un respaldo JSON y verifica que puedas restaurarlo antes de migrar de equipo. Las citas de la primera versión se recuperan al abrir la actualización en el mismo navegador.
 
 ## Ejecutar
 
@@ -18,7 +25,7 @@ node --test pruebas.mjs
 
 ## Diseño
 
-La lógica de agenda vive en `agenda.mjs`. La interfaz en `app.mjs` usa HTML y CSS sin dependencias. Los turnos son ficticios. Para conectarlo a un negocio real haría falta un sistema de reservas compartido.
+La disponibilidad se calcula en `agenda.mjs`. `taller.mjs` administra órdenes, estados, importes y copias, y `app.mjs` conecta esas reglas a la interfaz. La demostración pública usa un espacio local por navegador.
 
 Prototipo creado con apoyo de IA para el portafolio de Diego Santacruz.
 
