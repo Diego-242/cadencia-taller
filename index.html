@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Demo de un taller de bicicletas con catálogo y agenda interactiva.">
+<title>Cadencia · Taller de bicicletas</title>
+<link rel="stylesheet" href="estilos.css"><script type="module" src="app.mjs"></script>
+</head><body>
+<header class="shell top">
+  <a class="brand" href="#inicio">CADENCIA<span> Taller de bicicletas</span></a>
+  <nav aria-label="Navegación"><a href="#servicios">Servicios</a><a href="#agenda">Agenda</a></nav>
+</header>
+<main id="inicio">
+  <section class="hero shell">
+    <div class="hero-copy">
+      <p class="note">Demo de un taller ficticio</p>
+      <h1>Tu bici, lista para rodar.</h1>
+      <p>Elige el mantenimiento que necesita tu bicicleta y encuentra un turno con tiempo suficiente para el trabajo.</p>
+      <a class="cta" href="#agenda">Consultar horarios</a>
+    </div>
+    <img class="hero-image" src="taller.jpg" alt="Bicicleta verde montada en un soporte de reparación dentro de un taller">
+  </section>
+  <section class="shell section" id="servicios">
+    <h2>Servicios de taller</h2>
+    <div class="services">
+      <article><h3>Ajuste esencial</h3><p>Calibración de cambios, ajuste de frenos y revisión de presión.</p><strong>USD 18</strong><small>30 min</small><a href="#agenda" data-service="ajuste">Elegir ajuste esencial</a></article>
+      <article><h3>Puesta a punto</h3><p>Limpieza básica, lubricación de transmisión y revisión de aprietes.</p><strong>USD 32</strong><small>60 min</small><a href="#agenda" data-service="puesta">Elegir puesta a punto</a></article>
+      <article><h3>Mantenimiento completo</h3><p>Revisión de ruedas, dirección, frenos y transmisión con limpieza.</p><strong>USD 48</strong><small>90 min</small><a href="#agenda" data-service="completo">Elegir mantenimiento completo</a></article>
+    </div>
+  </section>
+  <section class="agenda" id="agenda"><div class="shell agenda-layout">
+    <div class="agenda-intro">
+      <h2>Reserva un turno de prueba</h2>
+      <p>De lunes a sábado, de 09:00 a 13:00 y de 14:00 a 18:00 en la hora de tu navegador.</p>
+      <p>Usa un alias. La reserva se guarda en este navegador y puedes cancelarla aquí.</p>
+      <h3>Tus reservas</h3><div id="reservas"></div>
+    </div>
+    <form id="reserva">
+      <label for="servicio">Servicio</label>
+      <select id="servicio" name="servicio"><option value="ajuste">Ajuste esencial</option><option value="puesta">Puesta a punto</option><option value="completo">Mantenimiento completo</option></select>
+      <div class="pair">
+        <div><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date" required></div>
+        <div><label for="hora">Hora disponible</label><select id="hora" name="hora" required></select></div>
+      </div>
+      <label for="alias">Alias</label><input id="alias" name="alias" placeholder="Ej. Ciclista 01" maxlength="50" required>
+      <p id="estimate" class="estimate"></p>
+      <button type="submit">Guardar reserva de prueba</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+<footer class="shell"><a href="https://diego-santacruz-portafolio.ruralgull3.chatgpt.site/#proyectos">Volver al portafolio</a><span>Cadencia · Demo de negocio ficticio</span></footer>
+</body></html>
